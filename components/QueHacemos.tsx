@@ -22,7 +22,7 @@ const ACTIVITIES: Activity[] = [
     title:  'Deportes',
     desc:   'Rugby, fútbol, baile y otras actividades deportivas que promueven valores, vínculos y trabajo en equipo.',
     src:    '/actividad-deportes.jpg',
-    objPos: 'center bottom',
+    objPos: 'center center',
   },
   {
     freq:   '',
@@ -49,6 +49,8 @@ const ACTIVITIES: Activity[] = [
     freq:   'PROPUESTAS',
     title:  '¿Tenés una idea?',
     desc:   '¿Tenés una idea para compartir? Un taller, una actividad, una salida especial o cualquier propuesta que pueda sumar. Siempre estamos abiertos a nuevas formas de acompañar.',
+    src:    '/tenes-una-idea.jpg',
+    objPos: 'center center',
   },
 ]
 
