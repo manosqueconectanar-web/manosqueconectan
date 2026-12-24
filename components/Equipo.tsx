@@ -1,6 +1,5 @@
 import Image           from 'next/image'
 import Reveal          from '@/components/Reveal'
-import PhotoPlaceholder from '@/components/PhotoPlaceholder'
 import StatCounter      from '@/components/StatCounter'
 
 export default function Equipo() {
@@ -12,12 +11,15 @@ export default function Equipo() {
           {/* Left: photo collage */}
           <Reveal>
             <div className="grid grid-cols-2 gap-3">
-              {/* Reemplazar con <Image src="..." alt="Equipo Manos que Conectan" fill className="object-cover" /> */}
-              <PhotoPlaceholder
-                label="Foto principal equipo"
-                aspect="16/9"
-                className="col-span-2"
-              />
+              <div className="relative col-span-2 aspect-video overflow-hidden">
+                <Image
+                  src="/foto-principal-equipo.jpg"
+                  alt="Voluntarias de Manos que Conectan armando bolsitas"
+                  fill
+                  className="object-cover object-center"
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                />
+              </div>
               <div className="relative w-full min-h-[180px] overflow-hidden">
                 <Image
                   src="/foto-equipo-chica.jpg"
