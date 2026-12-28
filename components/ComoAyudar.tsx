@@ -196,7 +196,7 @@ export function IdeaContactButton() {
       {open && createPortal(
         <ContactModal
           title="¿Tenés una idea?"
-          intro="Contanos qué te gustaría proponer: un taller, una actividad o una salida especial. Escribinos por donde prefieras y lo charlamos."
+          intro="Si se te ocurre algo que pueda sumarle a los chicos, nos encantaría escucharte: un taller, una actividad, una salida o algo que sepas hacer y quieras compartir. Escribinos contándonos tu idea y la pensamos juntos."
           onClose={() => setOpen(false)}
         />,
         document.body,
