@@ -193,6 +193,8 @@ function MaterialsModal({ onClose }: { onClose: () => void }) {
     <ContactModal
       title="Donaciones materiales"
       intro="Nos sirve cualquier cosa en buen estado. Ropa, juguetes, artículos de higiene, útiles escolares y regalos. Coordinamos la entrega según las necesidades de cada hogar."
+      mailSubject="Quiero donar a Manos que conectan"
+      mailBody={'Hola, equipo de Manos que conectan:\n\nMe gustaría donar:\n\n\nMi nombre:\nZona donde estoy:\nCómo contactarme:\n'}
       onClose={onClose}
     />
   )
