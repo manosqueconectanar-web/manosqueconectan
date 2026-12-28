@@ -1,5 +1,6 @@
 import Image  from 'next/image'
 import Reveal from '@/components/Reveal'
+import { IdeaContactButton } from '@/components/ComoAyudar'
 
 interface Activity {
   freq:    string
@@ -7,6 +8,7 @@ interface Activity {
   desc:    string
   src?:    string
   objPos?: string
+  contact?: boolean
 }
 
 const ACTIVITIES: Activity[] = [
@@ -51,6 +53,7 @@ const ACTIVITIES: Activity[] = [
     desc:   '¿Tenés una idea para compartir? Un taller, una actividad, una salida especial o cualquier propuesta que pueda sumar. Siempre estamos abiertos a nuevas formas de acompañar.',
     src:    '/tenes-una-idea.jpg',
     objPos: 'center 80%',
+    contact: true,
   },
 ]
 
@@ -71,7 +74,7 @@ export default function QueHacemos() {
 
         {/* Grid — h-full en Reveal + flex-col en card para igualar alturas */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {ACTIVITIES.map(({ freq, title, desc, src, objPos }, i) => (
+          {ACTIVITIES.map(({ freq, title, desc, src, objPos, contact }, i) => (
             <Reveal key={title} delay={(i % 3) * 100} className="h-full">
               <div className="bg-blue-slate/40 border border-white/15 overflow-hidden h-full flex flex-col">
 
@@ -90,7 +93,7 @@ export default function QueHacemos() {
                   <div className="w-full h-56 flex-shrink-0 bg-white/10" />
                 )}
 
-                <div className="p-5 pb-6 flex-1">
+                <div className="p-5 pb-6 flex-1 flex flex-col">
                   <span className="block font-inter text-[10px] font-semibold tracking-[0.15em] uppercase text-green-mint mb-2">
                     {freq}
                   </span>
@@ -100,6 +103,7 @@ export default function QueHacemos() {
                   <p className="font-inter text-[14px] leading-[1.62] text-white/75">
                     {desc}
                   </p>
+                  {contact && <IdeaContactButton />}
                 </div>
 
               </div>

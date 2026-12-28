@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import Reveal from '@/components/Reveal'
 
 /* ─── shared primitives ─────────────────────────────────── */
@@ -113,20 +114,29 @@ function DonationModal({ onClose }: { onClose: () => void }) {
   )
 }
 
-/* ─── modal: donaciones materiales ──────────────────────── */
+/* ─── modal: contacto (donaciones materiales e ideas) ───── */
 
-function MaterialsModal({ onClose }: { onClose: () => void }) {
+function ContactModal({ title, intro, mailSubject, mailBody, onClose }: {
+  title: string
+  intro: string
+  mailSubject?: string
+  mailBody?: string
+  onClose: () => void
+}) {
+  const mailHref = mailSubject
+    ? `mailto:manosqueconectan.ar@gmail.com?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody ?? '')}`
+    : undefined
   return (
     <ModalShell onClose={onClose}>
       <CloseButton onClose={onClose} />
       <div className="p-8">
         <h3 className="font-lora text-xl font-medium mb-4" style={{ color: '#1F5F6B' }}>
-          Donaciones materiales
+          {title}
         </h3>
         <HR /><div className="mb-4" />
 
         <p className="font-inter text-sm leading-relaxed mb-6" style={{ color: '#3D5A6B' }}>
-          Nos sirve cualquier cosa en buen estado. Ropa, juguetes, artículos de higiene, útiles escolares y regalos. Coordinamos la entrega según las necesidades de cada hogar.
+          {intro}
         </p>
 
         <span className={LABEL_CLASS} style={{ color: '#6EA0BE' }}>
@@ -162,10 +172,58 @@ function MaterialsModal({ onClose }: { onClose: () => void }) {
               manosqueconectan.ar@gmail.com
             </span>
             <CopyButton text="manosqueconectan.ar@gmail.com" />
+            {mailHref && (
+              <a
+                href={mailHref}
+                className="flex items-center gap-1 font-inter text-[10px] font-semibold tracking-[0.08em] uppercase px-2 py-1 border transition-opacity hover:opacity-60 shrink-0"
+                style={{ color: '#6EA0BE', borderColor: '#6EA0BE' }}
+              >
+                Mandar mail →
+              </a>
+            )}
           </div>
         </div>
       </div>
     </ModalShell>
+  )
+}
+
+function MaterialsModal({ onClose }: { onClose: () => void }) {
+  return (
+    <ContactModal
+      title="Donaciones materiales"
+      intro="Nos sirve cualquier cosa en buen estado. Ropa, juguetes, artículos de higiene, útiles escolares y regalos. Coordinamos la entrega según las necesidades de cada hogar."
+      mailSubject="Quiero donar a Manos que conectan"
+      mailBody={'Hola, equipo de Manos que conectan:\n\nMe gustaría donar:\n\n\nMi nombre:\nZona donde estoy:\nCómo contactarme:\n'}
+      onClose={onClose}
+    />
+  )
+}
+
+/* ─── botón de contacto para la tarjeta "¿Tenés una idea?" ─ */
+
+export function IdeaContactButton() {
+  const [open, setOpen] = useState(false)
+  return (
+    <>
+      <button
+        onClick={() => setOpen(true)}
+        className="mt-4 self-start bg-transparent p-0 cursor-pointer font-inter text-[11px] font-semibold tracking-[0.12em] uppercase text-green-mint border-b border-green-mint pb-0.5 transition-opacity hover:opacity-75"
+      >
+        Contanos tu idea →
+      </button>
+      {/* Portal al body: la tarjeta tiene overflow-hidden y animaciones que recortarían el popup */}
+      {open && createPortal(
+        <ContactModal
+          title="¿Tenés una idea?"
+          intro="Si se te ocurre algo que pueda sumarle a los chicos, nos encantaría escucharte: un taller, una actividad, una salida o algo que sepas hacer y quieras compartir. Escribinos contándonos tu idea y la pensamos juntos."
+          mailSubject="Nueva idea para Manos que conectan"
+          mailBody={'Hola, equipo de Manos que conectan:\n\nTengo una idea para proponer:\n\n\nMi nombre:\nCómo contactarme:\n'}
+          onClose={() => setOpen(false)}
+        />,
+        document.body,
+      )}
+    </>
   )
 }
 
