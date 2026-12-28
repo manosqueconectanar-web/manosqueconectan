@@ -20,7 +20,7 @@ const inter = Inter({
 })
 
 // Actualizar con el dominio real una vez deployado en producción
-const SITE_URL = 'https://manosqueconectan.vercel.app'
+const SITE_URL = 'https://manosqueconectan.com.ar'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
