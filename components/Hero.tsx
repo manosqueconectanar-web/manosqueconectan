@@ -42,7 +42,7 @@ export default function Hero() {
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-16 py-12 lg:py-32 w-full">
         <div className="max-w-lg">
           <Reveal>
-            <span className="block font-inter text-[11px] font-medium tracking-[0.15em] uppercase text-green-mint mb-5">
+            <span className="block font-inter text-[11px] font-medium tracking-[0.15em] uppercase text-white/90 mb-5">
               Grupo de Voluntarios · Argentina
             </span>
             <h1 className="font-lora font-medium text-white leading-[1.08] mb-6" style={{ fontSize: 'clamp(44px, 7.5vw, 72px)' }}>

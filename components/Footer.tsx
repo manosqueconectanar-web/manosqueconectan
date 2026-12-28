@@ -8,7 +8,7 @@ export default function Footer() {
 
           {/* Logo */}
           <a href="#hero" className="inline-flex justify-center md:justify-start">
-            <Image src="/logo.png" alt="Manos que Conectan" width={200} height={60} className="w-[150px] lg:w-[220px] h-[50px] lg:h-[65px] object-cover object-center" />
+            <Image src="/logo-blanco.png" alt="Manos que Conectan" width={200} height={60} className="w-[150px] lg:w-[220px] h-[50px] lg:h-[65px] object-cover object-center" />
           </a>
 
           {/* Center */}

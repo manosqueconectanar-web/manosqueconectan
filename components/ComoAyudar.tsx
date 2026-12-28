@@ -201,7 +201,7 @@ const CARDS: Card[] = [
   {
     num:      '03',
     title:    'Con donaciones económicas',
-    body:     'Para ayudarnos a hacer todo esto posible...',
+    body:     'Con un aporte de dinero nos ayudás a cubrir salidas, materiales y festejos para los chicos.',
     cta:      'DONÁ',
     external: false,
     modal:    'donation',
