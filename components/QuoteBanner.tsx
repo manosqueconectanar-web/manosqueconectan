@@ -2,7 +2,7 @@ import Reveal from '@/components/Reveal'
 
 export default function QuoteBanner() {
   return (
-    <section id="quote" className="pt-24 pb-16 min-h-[200px] flex items-center" style={{ backgroundColor: '#6EA0BE' }}>
+    <section id="quote" className="pt-12 pb-14 min-h-[200px] flex items-center" style={{ backgroundColor: '#6EA0BE' }}>
       <div className="w-full max-w-[1200px] mx-auto px-5 lg:px-12">
         <div className="grid grid-cols-1 md:grid-cols-[1fr_1px_1fr] gap-9 md:gap-0 items-center">
 

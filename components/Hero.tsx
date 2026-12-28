@@ -14,34 +14,35 @@ export default function Hero() {
           src="/hero-principal.jpg"
           alt="Manos que Conectan — voluntarios con niños en el hogar"
           fill
-          className="object-cover object-bottom"
+          className="object-cover object-[center_78%]"
           priority
           sizes="100vw"
         />
-        <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-b from-transparent to-[#6EA0BE]" />
+        <div className="absolute bottom-0 left-0 right-0 h-10 bg-gradient-to-b from-transparent to-[#6EA0BE]" />
       </div>
 
       {/* Foto desktop — derecha */}
-      <div className="absolute right-0 top-0 bottom-0 w-[38%] hidden lg:block">
+      <div className="absolute right-0 top-0 bottom-0 w-[42%] hidden lg:block">
         <Image
           src="/hero-principal.jpg"
           alt="Manos que Conectan — voluntarios con niños en el hogar"
           fill
-          className="object-cover object-bottom"
+          className="object-cover object-[center_70%]"
           priority
-          sizes="38vw"
+          quality={90}
+          sizes="(min-width: 1024px) 42vw, 100vw"
         />
-        <div className="absolute inset-y-0 left-0 w-48 bg-gradient-to-r from-[#6EA0BE] to-transparent" />
+        <div className="absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-[#6EA0BE] to-transparent" />
       </div>
 
       {/* Gradiente inferior desktop */}
-      <div className="absolute bottom-0 left-0 right-0 h-28 bg-gradient-to-b from-transparent to-[#6EA0BE] z-20 pointer-events-none hidden lg:block" />
+      <div className="absolute bottom-0 left-0 right-0 h-12 bg-gradient-to-b from-transparent to-[#6EA0BE] z-20 pointer-events-none hidden lg:block" />
 
       {/* Texto */}
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-16 py-12 lg:py-32 w-full">
         <div className="max-w-lg">
           <Reveal>
-            <span className="block font-inter text-[11px] font-medium tracking-[0.15em] uppercase text-green-mint mb-5">
+            <span className="block font-inter text-[11px] font-medium tracking-[0.15em] uppercase text-white/90 mb-5">
               Grupo de Voluntarios · Argentina
             </span>
             <h1 className="font-lora font-medium text-white leading-[1.08] mb-6" style={{ fontSize: 'clamp(44px, 7.5vw, 72px)' }}>

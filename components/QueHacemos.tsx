@@ -43,7 +43,7 @@ const ACTIVITIES: Activity[] = [
     title:  'Donaciones',
     desc:   'Coordinamos la recepción y entrega de ropa, juguetes, útiles y artículos esenciales según las necesidades de cada hogar.',
     src:    '/actividad-donaciones.jpg',
-    objPos: 'center 74%',
+    objPos: 'center 58%',
   },
   {
     freq:   'PROPUESTAS',

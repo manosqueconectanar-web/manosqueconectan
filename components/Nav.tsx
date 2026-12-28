@@ -43,7 +43,7 @@ export default function Nav() {
       <div className="max-w-[1200px] mx-auto w-full flex items-center justify-between">
         <a href="#hero">
           <Image
-            src="/logo.png"
+            src="/logo-blanco.png"
             alt="Manos que Conectan"
             width={200}
             height={60}
