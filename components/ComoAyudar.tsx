@@ -116,7 +116,16 @@ function DonationModal({ onClose }: { onClose: () => void }) {
 
 /* ─── modal: contacto (donaciones materiales e ideas) ───── */
 
-function ContactModal({ title, intro, onClose }: { title: string; intro: string; onClose: () => void }) {
+function ContactModal({ title, intro, mailSubject, mailBody, onClose }: {
+  title: string
+  intro: string
+  mailSubject?: string
+  mailBody?: string
+  onClose: () => void
+}) {
+  const mailHref = mailSubject
+    ? `mailto:manosqueconectan.ar@gmail.com?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody ?? '')}`
+    : undefined
   return (
     <ModalShell onClose={onClose}>
       <CloseButton onClose={onClose} />
@@ -163,6 +172,15 @@ function ContactModal({ title, intro, onClose }: { title: string; intro: string;
               manosqueconectan.ar@gmail.com
             </span>
             <CopyButton text="manosqueconectan.ar@gmail.com" />
+            {mailHref && (
+              <a
+                href={mailHref}
+                className="flex items-center gap-1 font-inter text-[10px] font-semibold tracking-[0.08em] uppercase px-2 py-1 border transition-opacity hover:opacity-60 shrink-0"
+                style={{ color: '#6EA0BE', borderColor: '#6EA0BE' }}
+              >
+                Mandar mail →
+              </a>
+            )}
           </div>
         </div>
       </div>
@@ -197,6 +215,8 @@ export function IdeaContactButton() {
         <ContactModal
           title="¿Tenés una idea?"
           intro="Si se te ocurre algo que pueda sumarle a los chicos, nos encantaría escucharte: un taller, una actividad, una salida o algo que sepas hacer y quieras compartir. Escribinos contándonos tu idea y la pensamos juntos."
+          mailSubject="Nueva idea para Manos que conectan"
+          mailBody={'Hola, equipo de Manos que conectan:\n\nTengo una idea para proponer:\n\n\nMi nombre:\nCómo contactarme:\n'}
           onClose={() => setOpen(false)}
         />,
         document.body,
