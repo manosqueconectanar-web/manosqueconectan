@@ -14,9 +14,9 @@ export default function Equipo() {
               <div className="relative col-span-2 aspect-video overflow-hidden">
                 <Image
                   src="/foto-principal-equipo.jpg"
-                  alt="Voluntarias de Manos que Conectan armando bolsitas"
+                  alt="Voluntarios de Manos que Conectan con los regalos de Navidad que envolvieron"
                   fill
-                  className="object-cover object-center"
+                  className="object-cover object-[center_20%]"
                   sizes="(max-width: 768px) 100vw, 50vw"
                 />
               </div>

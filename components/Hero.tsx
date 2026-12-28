@@ -14,7 +14,7 @@ export default function Hero() {
           src="/hero-principal.jpg"
           alt="Manos que Conectan — voluntarios con niños en el hogar"
           fill
-          className="object-cover object-[center_40%]"
+          className="object-cover object-bottom"
           priority
           sizes="100vw"
         />
@@ -27,7 +27,7 @@ export default function Hero() {
           src="/hero-principal.jpg"
           alt="Manos que Conectan — voluntarios con niños en el hogar"
           fill
-          className="object-cover object-[center_40%]"
+          className="object-cover object-bottom"
           priority
           sizes="38vw"
         />
